@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html class="dark" lang="pt-br">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>José Expedito | Link in Bio</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#4edea3",
+                        "on-primary": "#003824",
+                        "background": "#131313",
+                        "surface-container": "#201f1f",
+                        "on-surface": "#e5e2e1",
+                        "on-surface-variant": "#bbcabf",
+                        "surface-dim": "#131313",
+                        "surface-container-high": "#2a2a2a",
+                    },
+                    "spacing": {
+                        "page-margin-desktop": "40px",
+                        "stack-gap": "12px",
+                        "page-margin-mobile": "20px",
+                        "section-gap": "32px"
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        body {
+            background-color: #131313;
+            -webkit-tap-highlight-color: transparent;
+            scroll-behavior: smooth;
+        }
+
+        .btn-hover-effect:active {
+            transform: scale(0.96);
+        }
+
+        @media (hover: hover) {
+            .btn-hover-effect:hover {
+                transform: scale(1.02);
+            }
+        }
+
+        .material-symbols-outlined {
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+
+        #btn-topo {
+            transition: opacity 0.3s, transform 0.3s;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        #btn-topo.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        #photo-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            background-color: rgba(19, 19, 19, 0.7);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        #photo-modal.open {
+            display: flex;
+        }
+    </style>
+</head>
+
+<body class="font-sans text-on-surface antialiased bg-background">
+
+    <header class="bg-surface-dim/80 backdrop-blur-md absolute top-0 left-0 right-0 z-50 border-b border-white/5">
+        <div
+            class="flex justify-between items-center px-page-margin-mobile md:px-page-margin-desktop max-w-[640px] mx-auto h-16">
+            <div class="flex items-center gap-2">
+                <h1 class="font-bold text-xl text-on-background">Perfil Profissional</h1>
+            </div>
+            <button onclick="shareLink()"
+                class="text-primary hover:bg-surface-container transition-colors p-2 rounded-full">
+                <span class="material-symbols-outlined">Compartilhar</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="max-w-[640px] mx-auto pt-24 pb-12 px-page-margin-mobile">
+        <section class="flex flex-col items-center text-center mb-section-gap">
+            <div class="relative mb-6">
+                <img alt="José Expedito"
+                    class="w-24 h-24 md:w-[120px] md:h-[120px] rounded-full object-cover border-4 border-primary p-1 shadow-lg"
+                    src="https://corresponding-green-jjjozwce.edgeone.app/IMG_20260501_103241_564.jpg" />
+            </div>
+            <h2
+                class="text-2xl font-bold text-primary border border-primary rounded-full px-6 py-2 mb-2 inline-block bg-primary/5">
+                José Expedito</h2>
+            <p class="text-on-surface-variant max-w-[450px] text-sm md:text-base">
+                Estudante de Redes de Computadores no IFS. Busco oportunidades para aplicar meus conhecimentos em
+                tecnologia e inovação.
+            </p>
+        </section>
+
+        <!-- Social & Contact Buttons -->
+        <section class="flex flex-col gap-stack-gap mb-section-gap">
+            <a class="btn-hover-effect w-full flex items-center justify-center bg-primary text-on-primary py-4 px-6 rounded-xl transition-all duration-200 shadow-md font-bold"
+                href="https://wa.me/5579999074101" target="_blank" rel="noopener noreferrer">
+                <span>WhatsApp</span>
+            </a>
+
+            <a class="btn-hover-effect w-full flex items-center justify-center bg-primary text-on-primary py-4 px-6 rounded-xl transition-all duration-200 shadow-md font-bold"
+                href="https://www.instagram.com/Expedito_mt/" target="_blank" rel="noopener noreferrer">
+                <span>Instagram</span>
+            </a>
+
+            <!-- Currículo PDF -->
+            <a class="btn-hover-effect w-full flex items-center justify-center bg-primary text-on-primary py-4 px-6 rounded-xl transition-all duration-200 shadow-md font-bold"
+                href="https://drive.google.com/file/d/1LYP4ffgx43rMFg2JbpIvZY6mUvb1rAJa/view?usp=drive_link"
+                target="_blank" rel="noopener noreferrer">
+                <span>Currículo PDF</span>
+            </a>
+
+            <!-- Currículo Lattes -->
+            <a class="btn-hover-effect w-full flex items-center justify-center bg-primary text-on-primary py-4 px-6 rounded-xl transition-all duration-200 shadow-md font-bold"
+                href="http://lattes.cnpq.br/4338463886296048" target="_blank" rel="noopener noreferrer">
+                <span>Currículo Lattes</span>
+            </a>
+
+            <a class="btn-hover-effect w-full flex items-center justify-between bg-surface-container hover:bg-surface-container-high text-on-surface py-4 px-6 rounded-xl transition-all duration-200 border border-white/5 font-bold"
+                href="mailto:jose.expediton@gmail.com">
+                <div class="flex items-center gap-3">
+                    <div class="flex flex-col items-start">
+                        <span class="text-xs opacity-60 uppercase tracking-widest font-black">E-mail Pessoal</span>
+                        <span class="text-sm md:text-base">jose.expediton@gmail.com</span>
+                    </div>
+                </div>
+            </a>
+
+            <a class="btn-hover-effect w-full flex items-center justify-between bg-surface-container hover:bg-surface-container-high text-on-surface py-4 px-6 rounded-xl transition-all duration-200 border border-white/5 font-bold"
+                href="mailto:jose.avelino068@academico.ifs.edu.br">
+                <div class="flex items-center gap-3">
+                    <div class="flex flex-col items-start">
+                        <span class="text-xs opacity-60 uppercase tracking-widest font-black">E-mail Acadêmico
+                            (IFS)</span>
+                        <span class="text-sm md:text-base">jose.avelino068@academico.ifs.edu.br</span>
+                    </div>
+                </div>
+            </a>
+        </section>
+
+        <!-- Experiência & Educação -->
+        <section class="mb-section-gap space-y-6">
+            <h3 class="text-xl font-bold text-on-background flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary">Work</span>
+                Experiência
+            </h3>
+            <div class="space-y-4">
+                <div class="bg-surface-container p-5 rounded-xl border border-white/5">
+                    <h4 class="font-bold text-primary">Auxiliar de Atendimento</h4>
+                    <p class="text-sm opacity-80">Studio Digital Produções Artísticas</p>
+                    <p class="text-xs text-on-surface-variant mt-1">2017 — 2026</p>
+                </div>
+                <div class="bg-surface-container p-5 rounded-xl border border-white/5">
+                    <h4 class="font-bold text-primary">Cameraman</h4>
+                    <p class="text-sm opacity-80">Studio Digital Produções Artísticas</p>
+                    <p class="text-xs text-on-surface-variant mt-1">2017 — 2026</p>
+                </div>
+            </div>
+
+            <h3 class="text-xl font-bold text-on-background flex items-center gap-2 pt-4">
+                <span class="material-symbols-outlined text-primary">School</span>
+                Educação & Cursos
+            </h3>
+            <div class="grid grid-cols-1 gap-3">
+                <div class="bg-surface-container p-4 rounded-xl border border-white/5">
+                    <p class="text-xs font-bold text-primary mb-1">IFS</p>
+                    <h4 class="text-sm font-bold">3º ano de Redes de Computadores (Em Andamento)</h4>
+                </div>
+            </div>
+        </section>
+
+        <!-- Galeria -->
+        <section class="mb-section-gap">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-xl font-bold text-on-background">Galeria</h3>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+                <div class="aspect-square bg-surface-container rounded-lg overflow-hidden cursor-pointer group"
+                    onclick="openPhoto(this)">
+                    <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                        src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=600&q=80" />
+                </div>
+                <div class="aspect-square bg-surface-container rounded-lg overflow-hidden cursor-pointer group"
+                    onclick="openPhoto(this)">
+                    <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                        src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80" />
+                </div>
+                <div class="aspect-square bg-surface-container rounded-lg overflow-hidden cursor-pointer group"
+                    onclick="openPhoto(this)">
+                    <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                        src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80" />
+                </div>
+                <div class="aspect-square bg-surface-container rounded-lg overflow-hidden cursor-pointer group"
+                    onclick="openPhoto(this)">
+                    <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                        src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=600&q=80" />
+                </div>
+                <div class="aspect-square bg-surface-container rounded-lg overflow-hidden cursor-pointer group"
+                    onclick="openPhoto(this)">
+                    <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                        src="https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?auto=format&fit=crop&w=600&q=80" />
+                </div>
+                <div class="aspect-square bg-surface-container rounded-lg overflow-hidden cursor-pointer group"
+                    onclick="openPhoto(this)">
+                    <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                        src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80" />
+                </div>
+            </div>
+        </section>
+
+        <footer class="mt-section-gap flex flex-col items-center gap-4 w-full px-page-margin-mobile pb-8">
+            <div class="flex gap-6 mb-4">
+                <a class="text-on-surface-variant hover:text-primary transition-colors"
+                    href="https://www.instagram.com/Expedito_mt/" target="_blank">
+                    <span class="material-symbols-outlined">Public</span>
+                </a>
+                <a class="text-on-surface-variant hover:text-primary transition-colors"
+                    href="https://wa.me/5579999074101" target="_blank" rel="noopener noreferrer">
+                    <span class="material-symbols-outlined">Whatsp</span>
+                </a>
+            </div>
+            <div class="flex items-center gap-2 mb-2">
+                <span class="text-[10px] font-black uppercase tracking-[0.3em] text-primary">Criado por</span>
+            </div>
+            <p class="text-[10px] text-on-surface-variant opacity-60">© 2026 José Expedito. Todos os direitos
+                reservados.</p>
+        </footer>
+    </main>
+
+    <!-- Botão Voltar ao Topo -->
+    <button id="btn-topo" onclick="voltarAoTopo()"
+        class="fixed bottom-6 right-6 bg-primary text-on-primary p-3 rounded-full shadow-2xl z-[100] hover:scale-110 active:scale-95 transition-transform flex items-center justify-center w-12 h-12">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor"
+            class="w-6 h-6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m0 0l-7 7m7-7l7 7" />
+        </svg>
+    </button>
+
+    <!-- Modal Minimalista -->
+    <div id="photo-modal">
+        <button onclick="closePhoto()"
+            class="absolute top-6 left-6 bg-primary text-on-primary p-3 rounded-full shadow-2xl hover:scale-110 active:scale-95 transition-transform flex items-center justify-center w-12 h-12">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="3"
+                stroke="currentColor" class="w-6 h-6">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19l-7-7m0 0l7-7m-7 7h18" />
+            </svg>
+        </button>
+        <img id="modal-img" class="max-w-[90%] max-h-[80vh] rounded-xl shadow-2xl object-contain" src="" alt="Ampliada">
+    </div>
+
+    <script>
+        async function shareLink() {
+            const shareData = {
+                title: 'José Expedito | Links',
+                text: 'Confira o perfil profissional de José Expedito',
+                url: window.location.href
+            };
+            try {
+                if (navigator.share) {
+                    await navigator.share(shareData);
+                } else {
+                    await navigator.clipboard.writeText(window.location.href);
+                    alert('Link copiado com sucesso!');
+                }
+            } catch (err) {
+                console.log('Erro ao compartilhar:', err);
+            }
+        }
+
+        const modal = document.getElementById('photo-modal');
+        const modalImg = document.getElementById('modal-img');
+
+        function openPhoto(el) {
+            const src = el.querySelector('img').src;
+            modalImg.src = src;
+            modal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePhoto() {
+            modal.classList.remove('open');
+            document.body.style.overflow = 'auto';
+        }
+
+        const btnTopo = document.getElementById('btn-topo');
+        window.onscroll = function () {
+            if (window.scrollY > 300) {
+                btnTopo.classList.add('visible');
+            } else {
+                btnTopo.classList.remove('visible');
+            }
+        };
+
+        function voltarAoTopo() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+    </script>
+</body>
+
+</html>
